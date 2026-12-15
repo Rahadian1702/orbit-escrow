@@ -57,11 +57,14 @@ For the paid endpoint under `npm start`, set env vars (see
 
 ## Verified on Stellar testnet
 
-<!-- DEMO_TXS: filled from the CI demo run -->
-See the latest **GitHub Actions demo run** for live testnet transaction
-hashes (the demo executes there on every push). Hashes from the most
-recent verified run are recorded in `docs/verified-run.md` once the run
-completes.
+Verified run 2026-12-15 (GitHub Actions run 49573308420, DEMO OK) —
+full record in `docs/verified-run.md`:
+
+- Bounty escrow created: https://stellar.expert/explorer/testnet/tx/6606d5f2dba791f2c7c8e30f6432b481e92403dede263d74a9c9179f348598af
+- Worker claimed: https://stellar.expert/explorer/testnet/tx/19093a5a5dde0a077b9e9d3b7667d97d46a6b08d963710e04e0da51b95ce3882
+- Agent pay-per-call (402 -> pay -> 200, replay 409): https://stellar.expert/explorer/testnet/tx/efb6492f5b864d7cd54e6037ab8f325cafb4d4b5dde9f0c6e4179cb3322da9c9
+
+The demo also executes in GitHub Actions on every push.
 
 ## API
 
