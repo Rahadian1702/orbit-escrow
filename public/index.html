@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitEscrow — trustless bounty escrow + agent payments on Stellar</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.55;color:#14161a}
+  h1{font-size:28px} code{background:#f0f1f4;padding:1px 5px;border-radius:4px;word-break:break-all}
+  .card{border:1px solid #d9dce2;border-radius:10px;padding:16px;margin:14px 0}
+  input{width:100%;padding:9px;border:1px solid #c6cad2;border-radius:8px;font-family:monospace}
+  button{margin-top:10px;padding:9px 16px;border:0;border-radius:8px;background:#14161a;color:#fff;cursor:pointer}
+  pre{background:#0e1013;color:#d6f5d6;padding:14px;border-radius:10px;overflow:auto;font-size:13px}
+  @media(prefers-color-scheme:dark){body{background:#0e1013;color:#e8eaee}.card{border-color:#2a2e36}code{background:#1c1f26}button{background:#e8eaee;color:#14161a}}
+</style>
+</head>
+<body>
+<h1>🛰️ OrbitEscrow</h1>
+<p>Trustless bounty escrow and pay-per-call agent payments on <strong>Stellar</strong>,
+built on native <em>Claimable Balances</em> — no custodian, no smart contract to audit.
+The worker can claim anytime; the poster can only reclaim after the deadline.
+The ledger enforces it.</p>
+
+<div class="card">
+  <h3>Look up open bounties for an account</h3>
+  <input id="acct" placeholder="G… (56-char Stellar account id)">
+  <button onclick="lookup()">List bounties</button>
+  <pre id="out">…</pre>
+</div>
+
+<div class="card">
+  <h3>Agent payments (x402-style)</h3>
+  <p><code>GET /api/premium</code> answers <strong>402 Payment Required</strong> with a
+  Stellar payment challenge (destination + amount + one-time memo). An agent pays in XLM,
+  retries with the tx hash, and the server verifies the payment on Horizon before serving.
+  Try it: <code>curl -i localhost:8787/api/premium</code></p>
+</div>
+
+<p>Full lifecycle demo (fund → lock bounty → claim → paid API call) runs on testnet with
+one command: <code>npm run demo</code>. Source &amp; verified testnet transactions are in the README.</p>
+
+<script>
+async function lookup(){
+  const acct=document.getElementById('acct').value.trim();
+  const out=document.getElementById('out');
+  out.textContent='loading…';
+  try{
+    const r=await fetch('/api/bounties/'+encodeURIComponent(acct));
+    out.textContent=JSON.stringify(await r.json(),null,2);
+  }catch(e){ out.textContent=String(e); }
+}
+</script>
+</body>
+</html>

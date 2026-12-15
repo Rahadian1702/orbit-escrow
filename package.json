@@ -1,0 +1,23 @@
+{
+  "name": "orbit-escrow",
+  "version": "1.0.0",
+  "description": "Trustless bounty escrow + pay-per-call agent payments on Stellar (native Claimable Balances, x402-style 402 flow)",
+  "main": "src/escrow.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
