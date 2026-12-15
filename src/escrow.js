@@ -139,7 +139,8 @@ class OrbitEscrow {
       })],
       title ? `orbit:${title}` : 'orbit:bounty',
     );
-    const balanceId = StellarSdk.getClaimableBalanceIdFromResult(raw, 0);
+    const txResult = StellarSdk.xdr.TransactionResult.fromXdr(raw.result_xdr, 'base64');
+    const balanceId = StellarSdk.getClaimableBalanceIdFromResult(txResult, 0);
     return { balanceId, hash, explorer, deadlineUnix, amount, worker, poster: posterKeypair.publicKey() };
   }
 
